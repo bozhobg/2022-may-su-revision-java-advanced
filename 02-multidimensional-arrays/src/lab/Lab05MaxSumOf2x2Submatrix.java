@@ -53,10 +53,7 @@ private int[][] readMatrix(int[] matrixDimensions) {
 
     for (int r = 0; r < rows; r++) {
         int[] inputRow = readIntArray();
-
-        for (int c = 0; c < cols; c++) {
-            matrix[r][c] = inputRow[c];
-        }
+        for (int c = 0; c < cols; c++) matrix[r][c] = inputRow[c];
     }
 
     return matrix;
