@@ -5,7 +5,6 @@ void main() {
 }
 
 private void printRealQueen(char[][] board) {
-//    TODO: with memorization
 //    TODO: with recursion attacked => do next found queen
 //    boolean[][] isAttacked = new boolean[8][8];
 //    boolean[][] isChecked = new boolean[8][8];
