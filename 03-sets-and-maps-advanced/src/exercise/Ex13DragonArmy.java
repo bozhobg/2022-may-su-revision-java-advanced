@@ -1,4 +1,3 @@
-
 /*
 private static class Dragon {
     final private String name;
@@ -51,6 +50,11 @@ private static class Dragon {
     }
 
     @Override
+    public int hashCode() {
+        return Objects.hash(this.name, this.type);
+    }
+
+    @Override
     public boolean equals(Object obj) {
         if (!(obj instanceof Dragon)) return false;
 
@@ -82,6 +86,11 @@ private record Dragon(String type, String name, Integer damage, Integer health, 
                 "-%s -> damage: %d, health: %d, armor: %d",
                 this.name, this.damage, this.health, this.armor
         );
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.name, this.type);
     }
 
     @Override
