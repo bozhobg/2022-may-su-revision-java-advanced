@@ -1,10 +1,10 @@
-import utils.OutputPathGenerator;
+import utils.PathFormatters;
 
 void main() {
 //    TODO: verify output 1
-    final int INPUT_POSTFIX = 1;
-    final String INPUT_PATH = "src/inputs/input" + INPUT_POSTFIX + ".txt";
-    final String OUTPUT_PATH = OutputPathGenerator.getOutputPathAsString(this.getClass(), INPUT_POSTFIX);
+    final int POSTFIX = 1;
+    final String INPUT_PATH = PathFormatters.INPUT_PATH_FORMAT.formatted(POSTFIX);
+    final String OUTPUT_PATH = PathFormatters.generateOutputPathAsString(this.getClass(), POSTFIX);
 
     try (InputStream in = new FileInputStream(INPUT_PATH);
          OutputStream out = new FileOutputStream(OUTPUT_PATH)

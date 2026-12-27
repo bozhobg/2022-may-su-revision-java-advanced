@@ -3,10 +3,12 @@ package utils;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class OutputPathGenerator {
+public class PathFormatters {
 
-//    TODO: Research Generics upper and lower bound?
-    public static String getOutputPathAsString(Class<? extends Object> clazz, int postfix) {
+    public final static String INPUT_PATH_FORMAT = "src/inputs/input%d.txt";
+
+    //    TODO: Research Generics upper and lower bound?
+    public static String generateOutputPathAsString(Class<? extends Object> clazz, int postfix) {
         String output = "src/outputs/%s/%s%s-%d";
         String className = clazz.getSimpleName();
 

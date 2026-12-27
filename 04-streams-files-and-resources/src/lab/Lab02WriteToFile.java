@@ -1,10 +1,10 @@
-import utils.OutputPathGenerator;
+import utils.PathFormatters;
 
 void main() {
     final int INPUT_POSTFIX = 2;
     final String INPUT_PATH = "src/inputs/input" + INPUT_POSTFIX + ".txt";
 //    TODO: Research Generics upper and lower bound?
-    final String OUTPUT_PATH = OutputPathGenerator.getOutputPathAsString(this.getClass(), INPUT_POSTFIX);
+    final String OUTPUT_PATH = PathFormatters.generateOutputPathAsString(this.getClass(), INPUT_POSTFIX);
 
     List<Character> chars = List.of(',', '.', '!', '?');
 

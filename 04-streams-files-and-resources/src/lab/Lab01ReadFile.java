@@ -1,5 +1,7 @@
+import utils.PathFormatters;
+
 void main() {
-    String path = "src/inputs/input1.txt";
+    final String path = PathFormatters.INPUT_PATH_FORMAT.formatted(1);
 
     try (FileInputStream in = new FileInputStream(path)) {
         int oneByte = in.read();
