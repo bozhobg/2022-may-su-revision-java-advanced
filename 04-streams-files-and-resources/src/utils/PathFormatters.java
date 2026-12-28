@@ -12,7 +12,7 @@ public class PathFormatters {
         String output = "src/outputs/%s/%s%s-%d";
         String className = clazz.getSimpleName();
 
-        String regex = "^(?<type>Lab|Ex)(?<seq>\\d{2,2})(?<name>([A-Z][a-z]+)+)$";
+        String regex = "^(?<type>Lab|Ex)(?<seq>\\d{2})(?<name>([A-Z][a-z]+)+)$";
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(className);
         matcher.find();
