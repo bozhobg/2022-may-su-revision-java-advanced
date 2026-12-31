@@ -2,7 +2,7 @@ import utils.PathFormatters;
 
 void main() throws FileNotFoundException {
     final int POSTFIX = 1;
-    final String INPUT_PATH = PathFormatters.INPUT_PATH_FORMAT.formatted(POSTFIX);
+    final String INPUT_PATH = PathFormatters.LAB_INPUT_PATH_FORMAT.formatted(POSTFIX);
     final String OUTPUT_PATH = PathFormatters.generateOutputPathAsString(this.getClass(), POSTFIX);
 
     Scanner scanner = new Scanner(new FileInputStream(INPUT_PATH));

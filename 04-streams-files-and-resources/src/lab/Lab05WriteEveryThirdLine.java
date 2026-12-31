@@ -2,7 +2,7 @@ import utils.PathFormatters;
 
 void main() {
     final int POSTFIX = 1;
-    final String INPUT_PATH = PathFormatters.INPUT_PATH_FORMAT.formatted(POSTFIX);
+    final String INPUT_PATH = PathFormatters.LAB_INPUT_PATH_FORMAT.formatted(POSTFIX);
     final String OUTPUT_PATH = PathFormatters.generateOutputPathAsString(this.getClass(), POSTFIX);
 
     try (BufferedReader bufferedReader = new BufferedReader(new FileReader(INPUT_PATH));

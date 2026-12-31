@@ -5,11 +5,14 @@ import java.util.regex.Pattern;
 
 public class PathFormatters {
 
-    public final static String INPUT_PATH_FORMAT = "src/inputs/input%d.txt";
+    public final static String LAB_INPUT_PATH_FORMAT = "src/inputs/lab/input%d.txt";
+    public final static String EX_INPUT_PATH_FORMAT = "src/inputs/exercise/%s";
 
-    //    TODO: Research Generics upper and lower bound?
-    public static String generateOutputPathAsString(Class<? extends Object> clazz, int postfix) {
-        String output = "src/outputs/%s/%s%s-%d";
+//    TODO: Research Generics upper and lower bound?
+//    TODO: format file extension and input file to output file name
+
+    public static String generateOutputPathAsString(Class<? extends Object> clazz) {
+        String output = "src/outputs/%s/%s%s";
         String className = clazz.getSimpleName();
 
         String regex = "^(?<type>Lab|Ex)(?<seq>\\d{2})(?<name>([A-Z][a-z]+)+)$";
@@ -26,7 +29,11 @@ public class PathFormatters {
         String seq = matcher.group("seq");
         String parsedName = parseName(matcher.group("name"));
 
-        return output.formatted(type, seq, parsedName, postfix);
+        return output.formatted(type, seq, parsedName);
+    }
+
+    public static String generateOutputPathAsString(Class<? extends Object> clazz, int postfix) {
+        return "%s-%d".formatted(generateOutputPathAsString(clazz), postfix);
     }
 
     private static String parseName(String problemName) {
